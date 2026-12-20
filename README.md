@@ -60,3 +60,9 @@ curl -fsS http://localhost:8080/api/notifications
 - [Схемы C4 и путь запроса](docs/architecture.md)
 - [Конфликт слияния в README и его решение](git-conflict.md)
 - [Проверки GitHub Actions](https://github.com/patimatoke/petshop-system-practice/actions)
+
+## Портфолио
+
+- [Паспорт проекта](portfolio/Pasport_proekta_Magomedova.pdf)
+- [Презентация](portfolio/Prezentatsiya_Magomedova.pdf)
+- [Отчёт со скриншотами](portfolio/Otchet_Magomedova.pdf)
