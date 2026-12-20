@@ -16,7 +16,7 @@ services:
 
   buyers:
     build: ./buyers-service
-    image: "${DOCKERHUB_USER:?set DOCKERHUB_USER}/petshop-buyers:1.0"
+    image: "${DOCKERHUB_USER:?set DOCKERHUB_USER}/petshop-practice-buyers:1.0"
     environment:
       DB_URL: jdbc:postgresql://db:5432/app
       DB_USER: postgres
@@ -30,7 +30,7 @@ services:
 
   pet-product-orders:
     build: ./pet-product-orders-service
-    image: "${DOCKERHUB_USER:?set DOCKERHUB_USER}/petshop-pet-product-orders:1.0"
+    image: "${DOCKERHUB_USER:?set DOCKERHUB_USER}/petshop-practice-pet-product-orders:1.0"
     environment:
       DB_URL: jdbc:postgresql://db:5432/app
       DB_USER: postgres
@@ -53,7 +53,7 @@ services:
 
   notify:
     build: ./notify-service
-    image: "${DOCKERHUB_USER:?set DOCKERHUB_USER}/petshop-notify:1.0"
+    image: "${DOCKERHUB_USER:?set DOCKERHUB_USER}/petshop-practice-notify:1.0"
     networks:
       - backend
     restart: on-failure
