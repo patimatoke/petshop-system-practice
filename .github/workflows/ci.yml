@@ -1,0 +1,50 @@
+name: CI
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main, develop]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      DOCKERHUB_USER: ci
+
+    steps:
+      - name: Получить код
+        uses: actions/checkout@v4
+
+      - name: Создать временный пароль базы
+        run: |
+          password="$(openssl rand -hex 18)"
+          echo "::add-mask::$password"
+          echo "DB_PASSWORD=$password" >> "$GITHUB_ENV"
+
+      - name: Проверить Compose и скрипт
+        run: |
+          docker compose config --quiet
+          bash -n scripts/check.sh
+
+      - name: Собрать три образа
+        run: docker compose build
+
+      - name: Проверить запуск сервисов
+        run: |
+          docker compose up -d --no-build
+          for attempt in {1..30}; do
+            if ./scripts/check.sh; then
+              exit 0
+            fi
+            sleep 2
+          done
+          docker compose ps
+          exit 1
+
+      - name: Удалить временный стенд CI
+        if: always()
+        run: docker compose down -v
